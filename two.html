@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Advanced Billing System</title>
+
+  <!-- TAILWIND -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+
+<body class="bg-gray-100 min-h-screen p-4">
+
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <!-- LEFT -->
+    <div class="lg:col-span-2 bg-white rounded-3xl shadow-lg p-6">
+
+      <div class="flex flex-col md:flex-row justify-between gap-4 mb-6">
+
+        <div>
+          <h1 class="text-3xl font-bold text-gray-800">
+            Billing System
+          </h1>
+
+          <p class="text-gray-500 mt-1">
+            Advanced Invoice Management
+          </p>
+        </div>
+
+        <div class="flex gap-3">
+
+          <button onclick="clearBill()"
+            class="bg-red-500 hover:bg-red-600 text-white px-5 py-3 rounded-xl font-semibold">
+            Clear Bill
+          </button>
+
+          <button onclick="window.print()"
+            class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-xl font-semibold">
+            Print
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- CUSTOMER -->
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+
+        <input
+          id="customerName"
+          type="text"
+          placeholder="Customer Name"
+          class="border border-gray-300 p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500"
+        />
+
+        <input
+          id="customerPhone"
+          type="text"
+          placeholder="Phone Number"
+          class="border border-gray-300 p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500"
+        />
+
+        <input
+          id="invoiceNumber"
+          type="text"
+          value="INV-1001"
+          class="border border-gray-300 p-3 rounded-xl bg-gray-100"
+        />
+
+        <input
+          id="invoiceDate"
+          type="date"
+          class="border border-gray-300 p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500"
+        />
+
+      </div>
+
+      <!-- ADD PRODUCT -->
+
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5 mb-6">
+
+        <h2 class="text-xl font-bold mb-5">
+          Add Product
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+
+          <input
+            id="productName"
+            type="text"
+            placeholder="Product Name"
+            class="border border-gray-300 p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500"
+          />
+
+          <input
+            id="productPrice"
+            type="number"
+            placeholder="Price"
+            class="border border-gray-300 p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500"
+          />
+
+          <input
+            id="productQty"
+            type="number"
+            placeholder="Quantity"
+            class="border border-gray-300 p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500"
+          />
+
+          <input
+            id="productDiscount"
+            type="number"
+            placeholder="Discount %"
+            class="border border-gray-300 p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500"
+          />
+
+          <button
+            onclick="addProduct()"
+            class="bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold py-3">
+            Add Item
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- TABLE -->
+
+      <div class="overflow-x-auto">
+
+        <table class="w-full min-w-[850px] border border-gray-200">
+
+          <thead class="bg-blue-600 text-white">
+
+            <tr>
+              <th class="p-4 text-left">#</th>
+              <th class="p-4 text-left">Product</th>
+              <th class="p-4 text-left">Price</th>
+              <th class="p-4 text-left">Qty</th>
+              <th class="p-4 text-left">Discount</th>
+              <th class="p-4 text-left">Tax</th>
+              <th class="p-4 text-left">Total</th>
+              <th class="p-4 text-center">Action</th>
+            </tr>
+
+          </thead>
+
+          <tbody id="billTable" class="bg-white">
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="space-y-6">
+
+      <!-- SUMMARY -->
+
+      <div class="bg-white rounded-3xl shadow-lg p-6">
+
+        <h2 class="text-2xl font-bold mb-6">
+          Bill Summary
+        </h2>
+
+        <div class="space-y-4 text-lg">
+
+          <div class="flex justify-between">
+            <span>Subtotal</span>
+            <span id="subtotal">₹0</span>
+          </div>
+
+          <div class="flex justify-between">
+            <span>Tax</span>
+            <span id="tax">₹0</span>
+          </div>
+
+          <div class="flex justify-between">
+            <span>Discount</span>
+            <span id="discount">₹0</span>
+          </div>
+
+          <div class="border-t pt-4 flex justify-between text-2xl font-bold">
+
+            <span>Total</span>
+
+            <span id="grandTotal" class="text-green-600">
+              ₹0
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- INVOICE -->
+
+      <div class="bg-white rounded-3xl shadow-lg p-6">
+
+        <h2 class="text-2xl font-bold mb-6">
+          Invoice Preview
+        </h2>
+
+        <div class="space-y-3">
+
+          <div class="flex justify-between">
+            <span>Customer</span>
+            <span id="previewCustomer">-</span>
+          </div>
+
+          <div class="flex justify-between">
+            <span>Phone</span>
+            <span id="previewPhone">-</span>
+          </div>
+
+          <div class="flex justify-between">
+            <span>Invoice</span>
+            <span id="previewInvoice">INV-1001</span>
+          </div>
+
+          <div class="border-t pt-4">
+
+            <div id="invoiceItems">
+            </div>
+
+          </div>
+
+          <div class="border-t pt-4 flex justify-between text-xl font-bold">
+
+            <span>Total</span>
+
+            <span id="previewTotal" class="text-green-600">
+              ₹0
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SCRIPT -->
+
+  <script>
+
+    let billItems = [];
+
+    function addProduct() {
+
+      const name =
+        document.getElementById("productName").value;
+
+      const price =
+        parseFloat(document.getElementById("productPrice").value);
+
+      const qty =
+        parseInt(document.getElementById("productQty").value);
+
+      const discount =
+        parseFloat(document.getElementById("productDiscount").value) || 0;
+
+      if (!name || !price || !qty) {
+
+        alert("Please fill all fields");
+        return;
+
+      }
+
+      const taxPercent = 18;
+
+      const subtotal = price * qty;
+
+      const discountAmount =
+        subtotal * discount / 100;
+
+      const taxableAmount =
+        subtotal - discountAmount;
+
+      const taxAmount =
+        taxableAmount * taxPercent / 100;
+
+      const total =
+        taxableAmount + taxAmount;
+
+      billItems.push({
+        name,
+        price,
+        qty,
+        discount,
+        taxPercent,
+        total
+      });
+
+      renderBill();
+
+      document.getElementById("productName").value = "";
+      document.getElementById("productPrice").value = "";
+      document.getElementById("productQty").value = "";
+      document.getElementById("productDiscount").value = "";
+
+    }
+
+    function renderBill() {
+
+      const table =
+        document.getElementById("billTable");
+
+      const invoiceItems =
+        document.getElementById("invoiceItems");
+
+      table.innerHTML = "";
+      invoiceItems.innerHTML = "";
+
+      let subtotal = 0;
+      let tax = 0;
+      let discount = 0;
+      let grandTotal = 0;
+
+      billItems.forEach((item, index) => {
+
+        const itemSubtotal =
+          item.price * item.qty;
+
+        const itemDiscount =
+          itemSubtotal * item.discount / 100;
+
+        const itemTax =
+          (itemSubtotal - itemDiscount)
+          * item.taxPercent / 100;
+
+        subtotal += itemSubtotal;
+        tax += itemTax;
+        discount += itemDiscount;
+        grandTotal += item.total;
+
+        table.innerHTML += `
+
+          <tr class="border-b">
+
+            <td class="p-4">${index + 1}</td>
+
+            <td class="p-4">${item.name}</td>
+
+            <td class="p-4">₹${item.price}</td>
+
+            <td class="p-4">${item.qty}</td>
+
+            <td class="p-4">${item.discount}%</td>
+
+            <td class="p-4">${item.taxPercent}%</td>
+
+            <td class="p-4 font-bold text-green-600">
+              ₹${item.total.toFixed(2)}
+            </td>
+
+            <td class="p-4 text-center">
+
+              <button
+                onclick="removeItem(${index})"
+                class="text-red-600 hover:text-red-800">
+
+                <i class="fa-solid fa-trash"></i>
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        `;
+
+        invoiceItems.innerHTML += `
+
+          <div class="flex justify-between mb-2">
+
+            <span>${item.name} x${item.qty}</span>
+
+            <span>₹${item.total.toFixed(2)}</span>
+
+          </div>
+
+        `;
+
+      });
+
+      document.getElementById("subtotal").innerText =
+        `₹${subtotal.toFixed(2)}`;
+
+      document.getElementById("tax").innerText =
+        `₹${tax.toFixed(2)}`;
+
+      document.getElementById("discount").innerText =
+        `₹${discount.toFixed(2)}`;
+
+      document.getElementById("grandTotal").innerText =
+        `₹${grandTotal.toFixed(2)}`;
+
+      document.getElementById("previewTotal").innerText =
+        `₹${grandTotal.toFixed(2)}`;
+
+      document.getElementById("previewCustomer").innerText =
+        document.getElementById("customerName").value || "-";
+
+      document.getElementById("previewPhone").innerText =
+        document.getElementById("customerPhone").value || "-";
+
+      document.getElementById("previewInvoice").innerText =
+        document.getElementById("invoiceNumber").value;
+
+    }
+
+    function removeItem(index) {
+
+      billItems.splice(index, 1);
+
+      renderBill();
+
+    }
+
+    function clearBill() {
+
+      billItems = [];
+
+      renderBill();
+
+    }
+
+  </script>
+
+</body>
+</html>

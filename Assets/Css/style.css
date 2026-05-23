@@ -1,0 +1,228 @@
+body {
+  font-family: 'Poppins', sans-serif;
+}
+.logo {
+  font-family: 'Sora', sans-serif;
+}
+
+
+:root {
+  --theme-color: #2563eb;
+}
+
+.theme-bg {
+  background: var(--theme-color);
+}
+
+.dark {
+  background: #111827;
+  color: white;
+}
+
+.dark .bg-white {
+  background: #1f2937;
+}
+
+.dark .border {
+  border-color: #374151;
+}
+
+.dark input,
+.dark select {
+  background: #111827;
+  color: white;
+}
+.theme-bg {
+  background: var(--theme-color);
+}
+ html,
+  body {
+    overflow-x: hidden;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  @media (max-width: 640px) {
+
+    h1 {
+      font-size: 1.5rem !important;
+    }
+
+    h2 {
+      font-size: 1.2rem !important;
+    }
+
+    .text-4xl {
+      font-size: 1.8rem !important;
+    }
+
+  }
+ 
+
+  table td {
+
+    vertical-align: middle;
+
+  }
+
+  svg {
+
+    display: block;
+
+    margin: auto;
+
+  }
+
+
+
+svg {
+
+  width: 120px;
+
+  height: 40px;
+
+}
+html{
+scroll-behavior:smooth;
+}
+
+body{
+overflow-x:hidden;
+}
+
+canvas{
+max-width:100% !important;
+height:auto !important;
+}
+
+table{
+white-space:nowrap;
+}
+
+@media(max-width:640px){
+
+.logo{
+font-size:28px;
+}
+
+#sidebar{
+width:260px;
+}
+
+h2{
+font-size:22px !important;
+}
+
+.text-4xl{
+font-size:28px !important;
+}
+
+.text-3xl{
+font-size:24px !important;
+}
+
+}
+input,
+select,
+button,
+textarea{
+max-width:100%;
+}
+
+@media(max-width:640px){
+
+main{
+padding-top:80px;
+}
+
+#dashboardSection h2{
+font-size:30px;
+line-height:1.2;
+}
+
+}
+
+
+@media(max-width:640px){
+
+table{
+display:block;
+overflow-x:auto;
+white-space:nowrap;
+}
+
+th,
+td{
+padding:10px;
+font-size:13px;
+}
+
+}
+
+@media(max-width:640px){
+
+#cartItems td{
+padding:8px 4px;
+font-size:12px;
+}
+
+#cartItems button{
+padding:4px 6px;
+font-size:11px;
+}
+
+}
+
+@media(max-width:640px){
+
+#cartItems td{
+font-size:10px;
+padding:6px 2px;
+}
+
+#billingSection table{
+table-layout:fixed;
+width:100%;
+}
+
+#billingSection th{
+overflow:hidden;
+text-overflow:ellipsis;
+}
+
+}
+@media(max-width:640px){
+
+#reader video{
+width:100% !important;
+height:100% !important;
+object-fit:cover;
+}
+
+#billingSuggestions{
+left:0;
+right:0;
+}
+
+}
+
+@media(max-width:640px){
+
+#billingSection{
+width:100%;
+overflow-x:hidden;
+}
+
+#billingSection *{
+max-width:100%;
+box-sizing:border-box;
+}
+
+#billingSection .rounded-3xl{
+padding:12px;
+}
+
+}
+
